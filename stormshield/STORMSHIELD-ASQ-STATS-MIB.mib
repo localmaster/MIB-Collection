@@ -1,0 +1,396 @@
+STORMSHIELD-ASQ-STATS-MIB DEFINITIONS ::= BEGIN
+
+   IMPORTS
+      OBJECT-TYPE, Integer32, Counter32, Counter64, MODULE-IDENTITY   FROM SNMPv2-SMI
+      TruthValue                                                      FROM SNMPv2-TC
+      DisplayString                                                   FROM RFC1213-MIB
+      stormshieldMIB                                                  FROM STORMSHIELD-SMI-MIB;
+
+   snsASQStats MODULE-IDENTITY
+      LAST-UPDATED  "202507150000Z"
+      ORGANIZATION  "Stormshield"
+      CONTACT-INFO
+         "Customer Support
+
+         22 rue du Gouverneur General Eboue
+         92130 Issy-les-Moulineaux
+         FRANCE
+
+         Tel: +33 (0)9 69 32 96 29
+         E-mail: support@stormshield.eu
+         http://www.stormshield.eu"
+      DESCRIPTION   "stormshield ASQ Statistics"
+      REVISION      "202507150000Z"
+      DESCRIPTION   "Adding description to OIDs"
+      REVISION      "201702200000Z"
+      DESCRIPTION   "Initial"
+      ::= { stormshieldMIB 12 }
+
+   snsASQStatsStateful       OBJECT IDENTIFIER ::= { snsASQStats 1 }
+   snsASQStatsGlobal         OBJECT IDENTIFIER ::= { snsASQStats 2 }
+
+   -----------------------------------
+   -- ASQ Statistics stateful Group --
+   -----------------------------------
+
+   snsASQStatsStatefulPktBlocked OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Packets blocked"
+      ::= { snsASQStatsStateful 1 }
+
+   snsASQStatsStatefulPktBlockedAsync OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Packets blocked by asynchronous ASQ"
+      ::= { snsASQStatsStateful 2 }
+
+   snsASQStatsStatefulPktBlockedSynProxy OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Packets blocked by synproxy"
+      ::= { snsASQStatsStateful 3 }
+
+   snsASQStatsStatefulPktAccepted OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Packets accepted"
+      ::= { snsASQStatsStateful 4 }
+
+   snsASQStatsStatefulLogged OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Packets logged"
+      ::= { snsASQStatsStateful 5 }
+
+   snsASQStatsStatefulLogOverflow OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Packets not logged due to overflow"
+      ::= { snsASQStatsStateful 6 }
+
+   snsASQStatsStatefulFilterOverflow OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Packets not logged due to filter queue overflow"
+      ::= { snsASQStatsStateful 7 }
+
+   snsASQStatsStatefulAlarmOverflow OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Packets not logged due to alarm queue overflow"
+      ::= { snsASQStatsStateful 8 }
+
+   snsASQStatsStatefulSeismoFacts OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION ""
+      ::= { snsASQStatsStateful 9 }
+
+   snsASQStatsStatefulSeismoOverflow OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION ""
+      ::= { snsASQStatsStateful 10 }
+
+   snsASQStatsStatefulMinorAlarm OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Minor alarms"
+      ::= { snsASQStatsStateful 11 }
+
+   snsASQStatsStatefulMajorAlarm OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Major alarms"
+      ::= { snsASQStatsStateful 12 }
+
+   snsASQStatsStatefulPktFragmented OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Packets fragmented"
+      ::= { snsASQStatsStateful 13 }
+
+   snsASQStatsStatefulInBytes OBJECT-TYPE
+      SYNTAX DisplayString
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Bytes received"
+      ::= { snsASQStatsStateful 14 }
+
+   snsASQStatsStatefulOutBytes OBJECT-TYPE
+      SYNTAX DisplayString
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Bytes transmitted"
+      ::= { snsASQStatsStateful 15 }
+
+   snsASQStatsStatefulNatFailures OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Failed NAT port allocations"
+      ::= { snsASQStatsStateful 16 }
+
+   snsASQStatsStatefulFlowConflicts OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Generic flow management conflicts"
+      ::= { snsASQStatsStateful 17 }
+
+   snsASQStatsStatefulFlowFailures OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Generic flow management failures"
+      ::= { snsASQStatsStateful 18 }
+
+   snsASQStatsStatefulInterfaceMute OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Interface mutes due to loop detection"
+      ::= { snsASQStatsStateful 19 }
+
+   snsASQStatsStatefulTcpPkt OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "TCP packets received and transmitted"
+      ::= { snsASQStatsStateful 20 }
+
+   snsASQStatsStatefulTcpInBytes OBJECT-TYPE
+      SYNTAX DisplayString
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "TCP bytes received"
+      ::= { snsASQStatsStateful 21 }
+
+   snsASQStatsStatefulTcpOutBytes OBJECT-TYPE
+      SYNTAX DisplayString
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "TCP bytes transmitted"
+      ::= { snsASQStatsStateful 22 }
+
+   snsASQStatsStatefulTcpConn OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "TCP connections"
+      ::= { snsASQStatsStateful 23 }
+
+   snsASQStatsStatefulTcpNatConnSrc OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "TCP NAT source connections"
+      ::= { snsASQStatsStateful 24 }
+
+   snsASQStatsStatefulTcpNatConnDst OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "TCP NAT destination connections"
+      ::= { snsASQStatsStateful 25 }
+
+   snsASQStatsStatefulTcpNoNatConnSrc OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "TCP non NAT source connections"
+      ::= { snsASQStatsStateful 26 }
+
+   snsASQStatsStatefulTcpNoNatConnDst OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "TCP non NAT destination connections"
+      ::= { snsASQStatsStateful 27 }
+
+   snsASQStatsStatefulTcpSmallWindowRst OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "TCP connections timing out when using a small TCP window"
+      ::= { snsASQStatsStateful 28 }
+
+   snsASQStatsStatefulTcpEmptyDupAckBlk OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Duplicates ACKs with no data and no blocked window update"
+      ::= { snsASQStatsStateful 29 }
+
+   snsASQStatsStatefulUdpPkt OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "UDP packets received and transmitted"
+      ::= { snsASQStatsStateful 30 }
+
+   snsASQStatsStatefulUdpInBytes OBJECT-TYPE
+      SYNTAX DisplayString
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "UDP bytes received"
+      ::= { snsASQStatsStateful 31 }
+
+   snsASQStatsStatefulUdpOutBytes OBJECT-TYPE
+      SYNTAX DisplayString
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "UDP bytes transmitted"
+      ::= { snsASQStatsStateful 32 }
+
+   snsASQStatsStatefulUdpConn OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "UDP connections"
+         ::= { snsASQStatsStateful 33 }
+
+   snsASQStatsStatefulUdpNatConnSrc OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "UDP NAT source connections"
+      ::= { snsASQStatsStateful 34 }
+
+   snsASQStatsStatefulUdpNatConnDst OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "UDP NAT destination connections"
+      ::= { snsASQStatsStateful 35 }
+
+   snsASQStatsStatefulUdpNoNatConnSrc OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "UDP non NAT source connections"
+      ::= { snsASQStatsStateful 36 }
+
+   snsASQStatsStatefulUdpNoNatConnDst OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "UDP non NAT destination connections"
+      ::= { snsASQStatsStateful 37 }
+
+   snsASQStatsStatefulIcmpPkt OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "ICMP packets received and transmitted"
+      ::= { snsASQStatsStateful 38 }
+
+   snsASQStatsStatefulIcmpInBytes OBJECT-TYPE
+      SYNTAX DisplayString
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "ICMP bytes received"
+      ::= { snsASQStatsStateful 39 }
+
+   snsASQStatsStatefulIcmpOutBytes OBJECT-TYPE
+      SYNTAX DisplayString
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "ICMP bytes transmitted"
+      ::= { snsASQStatsStateful 40 }
+
+   snsASQStatsStatefulHttpTimeoutRst OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "HTTP connections timed out"
+      ::= { snsASQStatsStateful 41 }
+
+   snsASQStatsStatefulNatUnusable OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "NATs that could not be applied"
+      ::= { snsASQStatsStateful 42 }
+
+   snsASQStatsStatefulSctpAssoc OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "SCTP associations"
+      ::= { snsASQStatsStateful 43 }
+
+   snsASQStatsStatefulSctpPackets OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "SCTP packets received and transmitted"
+      ::= { snsASQStatsStateful 44 }
+
+   snsASQStatsStatefulSctpInBytes OBJECT-TYPE
+      SYNTAX DisplayString
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "SCTP bytes received"
+      ::= { snsASQStatsStateful 45 }
+
+   snsASQStatsStatefulSctpOutBytes OBJECT-TYPE
+      SYNTAX DisplayString
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "SCTP bytes transmitted"
+      ::= { snsASQStatsStateful 46 }
+
+   snsASQStatsStatefulEtherstateConn OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Open ethernet connections"
+      ::= { snsASQStatsStateful 47 }
+
+   snsASQStatsStatefulEtherstatePackets OBJECT-TYPE
+      SYNTAX Counter64
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Ethernet packets received"
+      ::= { snsASQStatsStateful 48 }
+
+   snsASQStatsStatefulEtherstateInBytes OBJECT-TYPE
+      SYNTAX DisplayString
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Ethernet bytes received"
+      ::= { snsASQStatsStateful 49 }
+
+   snsASQStatsStatefulEtherstateOutBytes OBJECT-TYPE
+      SYNTAX DisplayString
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Ethernet bytes transmitted"
+      ::= { snsASQStatsStateful 50 }
+   -----------------------------------
+   -- ASQ Statistics Global Group --
+   -----------------------------------
+
+   snsASQStatsGlobalTimeSinceReset OBJECT-TYPE
+      SYNTAX Counter32
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION "Time elapsed since last reset in seconds"
+      ::= { snsASQStatsGlobal 1 }
+
+END
