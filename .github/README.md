@@ -20,7 +20,8 @@
 |---|---|
 | `rfc/` | стандартные IETF/IANA MIB (из Netdisco) |
 | `net-snmp/` | NET-SNMP / UCD-SNMP |
-| `common/` | общие MIB из корня `mibs/` LibreNMS, которых нет в `rfc/` и `net-snmp/` |
+| `common/` | общие MIB из корня `mibs/` LibreNMS, которых нет в `rfc/` и `net-snmp/`, и стандартные модули из дополнения 2026-12-10 |
+| `unsorted/` | модули дополнения, производителя которых определить не удалось |
 
 Модули из производительской папки обычно импортируют `SNMPv2-SMI`, `SNMPv2-TC`, `IF-MIB` и т. п. — подключайте вместе с ней `rfc/` (и при необходимости `common/`).
 
@@ -57,5 +58,5 @@ python merge.py netdisco.tar.gz librenms.tar.gz <папка> report.json
 
 - Некоторые модули есть в нескольких папках родственных производителей (`cabletron`/`enterasys`, `brocade`/`foundry`, `alcatel`/`nokia`, `cisco`/`ciscosb` и т. п.) — так их раскладывают сами источники.
 - Крупнейший файл — `metaswitch/METASWITCH-MIB` (48 МБ).
-- MIB — материалы производителей, распространяются на их условиях; здесь собраны из открытых репозиториев Netdisco и LibreNMS.
+- MIB — материалы производителей, распространяются на их условиях; здесь собраны из открытых репозиториев (Netdisco, LibreNMS, cisco-mibs, mibs.pysnmp.com, MizaruIT/MIBS).
 - README и скрипт лежат в `.github/`: файлы с точкой в начале имени MIB Browser не синхронизирует.
