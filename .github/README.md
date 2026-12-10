@@ -4,11 +4,15 @@
 
 ## Состав
 
-- **8277 файлов, 421 папка, ~590 МБ** (сборка 2026-12-06).
+- **15 869 файлов, 844 папки, ~985 МБ** (сборка 2026-12-06, дополнение 2026-12-10).
 - Источники:
   - [netdisco/netdisco-mibs](https://github.com/netdisco/netdisco-mibs) 4.065, коммит `e817a0a` — 4896 файлов. Взят за основу: курируемый набор, у основных производителей полнее (Cisco и др.).
   - [librenms/librenms](https://github.com/librenms/librenms) `mibs/`, коммит `aef0034` (2026-12-05) — добавлено 3381 файл, которых нет в Netdisco; ещё 159 файлов Netdisco заменены более новыми версиями из LibreNMS (по `LAST-UPDATED`).
-- `Keenetic/` — MIB, выгруженные из MIB Browser вручную.
+- Дополнение 2026-12-10 — 7586 модулей, которых не было ни в одной папке (сравнение по имени модуля):
+  - [cisco/cisco-mibs](https://github.com/cisco/cisco-mibs) `v2/` и `v1/`, коммит `7ef6a5a` — 522 модуля в `cisco/`, ещё 3 файла заменены более новыми;
+  - [lextudio/mibs.pysnmp.com](https://github.com/lextudio/mibs.pysnmp.com) `asn1/`, коммит `ed4067e` — 5842;
+  - [MizaruIT/MIBS](https://github.com/MizaruIT/MIBS) `ASN1-FORMAT/`, коммит `38e88f6` — 1222.
+- `Keenetic/` — MIB, выгруженные из MIB Browser вручную (папка с заглавной буквы, поэтому в GitHub она в начале списка).
 
 ## Общие (не привязанные к производителю) MIB
 
@@ -35,6 +39,19 @@ curl -L -o netdisco.tar.gz https://codeload.github.com/netdisco/netdisco-mibs/ta
 curl -L -o librenms.tar.gz https://codeload.github.com/librenms/librenms/tar.gz/<commit>
 python merge.py netdisco.tar.gz librenms.tar.gz <папка> report.json
 ```
+
+### Дополнение (скрипт [`addmore.py`](addmore.py))
+
+Два последних источника — плоские списки файлов без производителей, поэтому папка подбирается автоматически, по порядку:
+
+1. первое слово имени модуля совпадает с существующей папкой (`ZYXEL-…` → `zyxel`) или с известным синонимом (`CTRON` → `cabletron`, `BIANCA` → `bintec`, `Wellfleet` → `nortel`, `H3C` → `h3c`…) — 2199;
+2. номер предприятия (`enterprises N`) из дерева OID → организация по [реестру IANA](https://www.iana.org/assignments/enterprise-numbers.txt) → существующая папка, если название совпадает — 1718;
+3. номер предприятия, большинство файлов которого уже лежит в одной папке — 497;
+4. новая папка по названию организации из реестра IANA (`paradyne`, `lucent`, `sun-microsystems`…) — 2331 файл, 422 новые папки;
+5. модуль только в стандартных ветках (mib-2, experimental) — `common/`, 242;
+6. не удалось определить — `unsorted/`, 77.
+
+Раскладка автоматическая: отдельные модули могут лежать у бывшего владельца или покупателя производителя (Unisphere → `juniper`, Fore → `adva` и т. п.).
 
 ## Известные особенности
 
